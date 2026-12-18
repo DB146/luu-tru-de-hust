@@ -24,6 +24,14 @@ def collect(subject_dir, cfg):
 
 
 def toc(exams, cfg):
+    """Mục lục tự chia trang: mỗi trang 2 cột, mỗi cột tối đa `per_col` dòng.
+
+    minipage không tự ngắt trang nên số dòng mỗi trang được chia sẵn ở đây.
+    Trang đầu có thêm tiêu đề nên mỗi cột chứa ít hơn `title_rows` dòng.
+    Chỉnh `toc_rows_per_col` trong subject.json nếu font/khổ giấy thay đổi.
+    """
+    per_col = int(cfg.get('toc_rows_per_col', 40))
+    title_rows = 2
     rows = []
     bold, prev = False, None
     for i, (_, _, n, code, sem, _f) in enumerate(exams, 1):
@@ -32,16 +40,30 @@ def toc(exams, cfg):
             bold, prev = not bold, sem
         semtxt = f'\\textbf{{{sem}}}' if bold else sem
         rows.append(f'  \\tocrow{{{label}}}{{{semtxt}}}{{\\pageref{{exam:{i}}}}}')
-    half = math.ceil(len(rows) / 2)
-    left, right = rows[:half], rows[half:]
-    return '\n'.join([
-        r'\thispagestyle{empty}', r'\begingroup', r'\setlength{\parskip}{1.2pt}',
-        r'\begin{center}', f"  {{\\normalsize\\bfseries {cfg['title']}}}", r'\end{center}',
-        r'\vspace{0.2em}', '',
-        r'\noindent', r'\begin{minipage}[t]{0.48\linewidth}', r'  \tochead', *left, r'\end{minipage}\hfill',
-        r'\begin{minipage}[t]{0.48\linewidth}',
-        r'  \noindent\vphantom{Đ}\par\vspace{0.15em}', *right, r'\end{minipage}',
-        r'\endgroup', r'\newpage', ''])
+
+    # chia dòng thành các trang (mỗi trang = 2 cột)
+    pages, pos = [], 0
+    while pos < len(rows):
+        cap = 2 * (per_col - (title_rows if not pages else 0))
+        chunk = rows[pos:pos + cap]
+        pos += len(chunk)
+        pages.append(chunk)
+
+    out = [r'\thispagestyle{empty}', r'\begingroup', r'\setlength{\parskip}{1.2pt}']
+    for k, chunk in enumerate(pages):
+        if k == 0:
+            out += [r'\begin{center}', f"  {{\\normalsize\\bfseries {cfg['title']}}}", r'\end{center}',
+                    r'\vspace{0.2em}', '']
+        else:
+            out += [r'\newpage', r'\thispagestyle{empty}']
+        half = math.ceil(len(chunk) / 2)  # trang cuối: chia đều hai cột
+        left, right = chunk[:half], chunk[half:]
+        out += [r'\noindent', r'\begin{minipage}[t]{0.48\linewidth}', r'  \tochead', *left,
+                r'\end{minipage}\hfill',
+                r'\begin{minipage}[t]{0.48\linewidth}',
+                r'  \noindent\vphantom{Đ}\par\vspace{0.15em}', *right, r'\end{minipage}']
+    out += [r'\endgroup', r'\newpage', '']
+    return '\n'.join(out)
 
 
 def main():
