@@ -1,11 +1,6 @@
 name: Build PDF
 
 on:
-  push:
-    branches: [main]
-    paths: ["source/**", "scripts/**", ".github/workflows/build-pdf.yml"]
-  pull_request:
-    paths: ["source/**", "scripts/**", ".github/workflows/build-pdf.yml"]
   workflow_dispatch:
 
 jobs:
@@ -35,7 +30,6 @@ jobs:
           path: build/${{ matrix.subject }}.pdf
 
       - name: Đăng PDF lên release "latest"
-        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

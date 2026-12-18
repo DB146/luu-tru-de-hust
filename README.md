@@ -30,7 +30,7 @@ python3 scripts/build.py giai-tich-1   # hoặc dai-so
 
 PDF nằm ở `build/<tên môn>.pdf`. Script tìm mọi file `MI*.tex`, sắp xếp (kỳ mới trước), tạo mục lục tự động, rồi chạy `pdflatex` hai lần. Cần TeX Live có gói tiếng Việt (`texlive-lang-other`).
 
-GitHub Actions (`.github/workflows/build-pdf.yml`) chạy khi có thay đổi. Kết quả nằm ở artifact và ở release `latest`.
+GitHub Actions (`.github/workflows/build-pdf.yml`) chỉ chạy khi bạn bấm tay (tab Actions, "Run workflow"). Kết quả nằm ở artifact và ở release `latest`.
 
 ## Thêm môn mới
 
