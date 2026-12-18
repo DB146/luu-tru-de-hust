@@ -31,7 +31,7 @@ def toc(exams, cfg):
     half = math.ceil(len(rows) / 2)
     left, right = rows[:half], rows[half:]
     return '\n'.join([
-        r'\begingroup', r'\setlength{\parskip}{1.2pt}',
+        r'\thispagestyle{empty}', r'\begingroup', r'\setlength{\parskip}{1.2pt}',
         r'\begin{center}', f"  {{\\normalsize\\bfseries {cfg['title']}}}", r'\end{center}',
         r'\vspace{0.2em}', '',
         r'\noindent', r'\begin{minipage}[t]{0.48\linewidth}', r'  \tochead', *left, r'\end{minipage}\hfill',
@@ -42,7 +42,7 @@ def toc(exams, cfg):
 
 def main():
     slug = sys.argv[1] if len(sys.argv) > 1 else 'giai-tich-1'
-    sdir = ROOT / slug
+    sdir = ROOT / 'source' / slug
     cfg = json.loads((sdir / 'subject.json').read_text(encoding='utf-8'))
     exams = collect(sdir, cfg)
     out = ROOT / 'build'

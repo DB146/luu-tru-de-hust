@@ -1,0 +1,7 @@
+{
+  "slug": "dai-so",
+  "title": "MỤC LỤC ĐỀ THI CUỐI KỲ ĐẠI SỐ",
+  "output": "dai-so.pdf",
+  "code_order": ["MI1141", "MI1142", "MI1143", "MI1036", "MI1144", "MI1140Q"],
+  "default_code": "MI1141"
+}

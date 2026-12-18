@@ -1,9 +1,10 @@
 # Lưu trữ đề thi HUST
 
-Mỗi môn có một thư mục riêng, chia theo mã học phần rồi theo năm.
+Mọi môn nằm trong thư mục `source/`. Mỗi môn có một thư mục riêng, chia theo mã học phần rồi theo năm.
 
 ```
-giai-tich-1/
+source/
+└── giai-tich-1/     (môn khác như dai-so có cấu trúc giống vậy)
 ├── header.tex          # phần khai báo LaTeX chung của môn
 ├── subject.json        # tiêu đề mục lục, thứ tự mã học phần
 ├── MI1111/2025/MI1111_20251_1.tex
@@ -23,14 +24,14 @@ Mỗi file chứa một đề, từ `\examhead{...}` đến `\het`.
 ## Tạo PDF
 
 ```
-python3 scripts/build.py giai-tich-1
+python3 scripts/build.py giai-tich-1   # hoặc dai-so
 ```
 
-PDF nằm ở `build/giai-tich-1.pdf`. Script tìm mọi file `MI*.tex`, sắp xếp (kỳ mới trước), tạo mục lục tự động, rồi chạy `pdflatex` hai lần. Cần TeX Live có gói tiếng Việt (`texlive-lang-other`).
+PDF nằm ở `build/<tên môn>.pdf`. Script tìm mọi file `MI*.tex`, sắp xếp (kỳ mới trước), tạo mục lục tự động, rồi chạy `pdflatex` hai lần. Cần TeX Live có gói tiếng Việt (`texlive-lang-other`).
 
 GitHub Actions (`.github/workflows/build-pdf.yml`) chạy khi có thay đổi. Kết quả nằm ở artifact và ở release `latest`.
 
 ## Thêm môn mới
 
-1. Tạo thư mục `<ten-mon>/` có `header.tex` và `subject.json`.
+1. Tạo thư mục `source/<ten-mon>/` có `header.tex` và `subject.json`.
 2. Thêm tên môn vào `matrix.subject` trong file workflow.

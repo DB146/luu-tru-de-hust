@@ -3,9 +3,9 @@ name: Build PDF
 on:
   push:
     branches: [main]
-    paths: ["giai-tich-1/**", "scripts/**", ".github/workflows/build-pdf.yml"]
+    paths: ["source/**", "scripts/**", ".github/workflows/build-pdf.yml"]
   pull_request:
-    paths: ["giai-tich-1/**", "scripts/**", ".github/workflows/build-pdf.yml"]
+    paths: ["source/**", "scripts/**", ".github/workflows/build-pdf.yml"]
   workflow_dispatch:
 
 jobs:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        subject: [giai-tich-1]   # thêm môn mới vào đây
+        subject: [giai-tich-1, dai-so]   # thêm môn mới vào đây
     steps:
       - uses: actions/checkout@v4
 
