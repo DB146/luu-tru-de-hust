@@ -4,12 +4,13 @@ Mọi môn nằm trong thư mục `source/`. Mỗi môn có một thư mục ri�
 
 ```
 source/
-└── giai-tich-1/     (môn khác như dai-so có cấu trúc giống vậy)
-├── header.tex          # phần khai báo LaTeX chung của môn
-├── subject.json        # tiêu đề mục lục, thứ tự mã học phần
-├── MI1111/2025/MI1111_20251_1.tex
-├── MI1112/2025/MI1112_20251_5.tex
-├── MI1113/ MI1114/ MI1110Q/ MI1016/ ...
+├── giai-tich-1/
+│   ├── header.tex      # phần khai báo LaTeX chung của môn
+│   ├── subject.json    # tiêu đề mục lục, thứ tự mã học phần
+│   ├── MI1111/2025/MI1111_20251_1.tex
+│   ├── MI1112/2025/MI1112_20251_5.tex
+│   └── MI1113/ MI1114/ MI1110Q/ MI1016/ ...
+└── dai-so/             # cấu trúc giống giai-tich-1 (MI1141, MI1142, ...)
 ```
 
 ## Đặt tên file
