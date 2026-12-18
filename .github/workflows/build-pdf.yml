@@ -6,26 +6,52 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        subject: [giai-tich-1, dai-so]   # thêm môn mới vào đây
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cài TeX Live
+      # TeX Live tối giản: chỉ cài các gói header.tex cần, có cache giữa các lần chạy.
+      # Nếu build báo thiếu file .sty/.def, thêm gói tương ứng vào danh sách.
+      - name: Cài TeX Live (tối giản, có cache)
+        uses: teatimeguest/setup-texlive-action@v3
+        with:
+          packages: >-
+            scheme-basic
+            latex-bin
+            extsizes
+            babel-vietnamese
+            vntex
+            lm
+            amsmath
+            amsfonts
+            newtx
+            fontaxes
+            xkeyval
+            etoolbox
+            graphics
+            tools
+            xcolor
+            pgf
+            eso-pic
+            fancyhdr
+            geometry
+            enumitem
+
+      - name: Ghép đề và biên dịch tất cả các môn
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended texlive-fonts-extra texlive-science \
-            texlive-plain-generic texlive-lang-other \
-            texlive-pictures lmodern
+          set -e
+          for dir in source/*/; do
+            python3 scripts/build.py "$(basename "$dir")"
+          done
 
-      - name: Ghép đề và biên dịch bằng pdflatex
-        run: python3 scripts/build.py ${{ matrix.subject }}
-
-      - name: Tải PDF lên artifact
+      # Mỗi môn một artifact riêng. Thêm môn mới: thêm một bước giống dưới đây.
+      - name: Tải PDF giai-tich-1 lên artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.subject }}
-          path: build/${{ matrix.subject }}.pdf
+          name: giai-tich-1
+          path: build/giai-tich-1.pdf
+
+      - name: Tải PDF dai-so lên artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dai-so
+          path: build/dai-so.pdf
