@@ -25,9 +25,12 @@ def collect(subject_dir, cfg):
 
 def toc(exams, cfg):
     rows = []
+    bold, prev = False, None
     for i, (_, _, n, code, sem, _f) in enumerate(exams, 1):
         label = f'ĐỀ {n}' + ('' if code == cfg['default_code'] else f' ({code})')
-        semtxt = f'\\textbf{{{sem}}}' if sem.endswith('1') else sem  # in đậm học kỳ 1
+        if sem != prev:  # đổi học kỳ thì đổi kiểu chữ: đậm / thường xen kẽ
+            bold, prev = not bold, sem
+        semtxt = f'\\textbf{{{sem}}}' if bold else sem
         rows.append(f'  \\tocrow{{{label}}}{{{semtxt}}}{{\\pageref{{exam:{i}}}}}')
     half = math.ceil(len(rows) / 2)
     left, right = rows[:half], rows[half:]
