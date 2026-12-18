@@ -58,8 +58,18 @@ def main():
     tex = out / f'{slug}.tex'
     tex.write_text('\n'.join(parts), encoding='utf-8')
     for _ in range(2):  # lượt 2 để số trang trong mục lục đúng
-        subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', tex.name],
-                       cwd=out, check=True, stdout=subprocess.DEVNULL)
+        r = subprocess.run(['pdflatex', '-interaction=nonstopmode', '-halt-on-error', tex.name],
+                           cwd=out, stdout=subprocess.DEVNULL)
+        if r.returncode:
+            log = (out / f'{slug}.log').read_text(encoding='utf-8', errors='replace').splitlines()
+            print('--- Lỗi LaTeX (trích từ file .log) ---')
+            for i, line in enumerate(log):
+                if line.startswith('!'):
+                    print('\n'.join(log[i:i + 8]))
+                    break
+            else:
+                print('\n'.join(log[-25:]))
+            sys.exit(1)
     print(f'OK: {len(exams)} đề -> {out / (slug + ".pdf")}')
 
 

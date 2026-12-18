@@ -15,10 +15,11 @@ jobs:
       - name: Cài TeX Live
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
+          sudo apt-get install -y \
             texlive-latex-base texlive-latex-recommended texlive-latex-extra \
             texlive-fonts-recommended texlive-fonts-extra texlive-science \
-            texlive-plain-generic texlive-lang-other
+            texlive-plain-generic texlive-lang-other \
+            texlive-pictures lmodern
 
       - name: Ghép đề và biên dịch bằng pdflatex
         run: python3 scripts/build.py ${{ matrix.subject }}
