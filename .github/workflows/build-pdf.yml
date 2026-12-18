@@ -11,8 +11,8 @@ jobs:
 
       # TeX Live tối giản: chỉ cài các gói header.tex cần, có cache giữa các lần chạy.
       # Nếu build báo thiếu file .sty/.def, thêm gói tương ứng vào danh sách.
-      - name: Cài TeX Live (tối giản, có cache)
-        uses: teatimeguest/setup-texlive-action@v3
+            - name: Cài TeX Live (tối giản, có cache)
+        uses: TeX-Live/setup-texlive-action@v4
         with:
           packages: >-
             scheme-basic
@@ -35,7 +35,7 @@ jobs:
             fancyhdr
             geometry
             enumitem
-
+    
       - name: Ghép đề và biên dịch tất cả các môn
         run: |
           set -e
