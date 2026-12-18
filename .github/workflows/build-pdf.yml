@@ -29,10 +29,3 @@ jobs:
         with:
           name: ${{ matrix.subject }}
           path: build/${{ matrix.subject }}.pdf
-
-      - name: Đăng PDF lên release "latest"
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Bản PDF mới nhất" --notes "Tự động tạo từ nhánh main."
-          gh release upload latest build/${{ matrix.subject }}.pdf --clobber
