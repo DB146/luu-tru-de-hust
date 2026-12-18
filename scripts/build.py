@@ -27,7 +27,8 @@ def toc(exams, cfg):
     rows = []
     for i, (_, _, n, code, sem, _f) in enumerate(exams, 1):
         label = f'ĐỀ {n}' + ('' if code == cfg['default_code'] else f' ({code})')
-        rows.append(f'  \\tocrow{{{label}}}{{{sem}}}{{\\pageref{{exam:{i}}}}}')
+        semtxt = f'\\textbf{{{sem}}}' if sem.endswith('1') else sem  # in đậm học kỳ 1
+        rows.append(f'  \\tocrow{{{label}}}{{{semtxt}}}{{\\pageref{{exam:{i}}}}}')
     half = math.ceil(len(rows) / 2)
     left, right = rows[:half], rows[half:]
     return '\n'.join([
