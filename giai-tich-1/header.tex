@@ -1,0 +1,72 @@
+
+\documentclass[9pt,a5paper]{extarticle}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese]{babel}
+\usepackage{lmodern}            % chữ thường: Latin Modern Roman
+\usepackage{amsmath,amssymb}
+\usepackage{newtxmath}          % font toán newtx (nạp SAU amsmath, amssymb)
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{eso-pic}            % watermark
+\usepackage[top=1cm,bottom=1.5cm,left=1cm,right=1.1cm,headheight=11pt]{geometry}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+\raggedright % mọi câu căn lề trái
+
+% ---------- Header ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textbf{}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ---------- Macros ----------
+\newcommand{\boxsolid}[1]{\fbox{\textbf{#1}}}
+\newcommand{\boxdashed}[1]{\tikz[baseline=(n.base)]\node[draw,dashed,inner sep=3pt](n){\textbf{#1}};}
+\DeclareMathOperator{\arccot}{arccot}
+
+% ---------- Tự động đánh nhãn trang cho mục lục ----------
+\newcounter{examidx}
+
+\newcommand{\examhead}[4]{%
+  \noindent#1\refstepcounter{examidx}\label{exam:\theexamidx}\par\vspace{0.6em}
+  \begin{center}
+    {\large\bfseries #2}\\[0.2em]
+    {\large\bfseries #3}
+  \end{center}
+  \vspace{-0.6em}
+  \noindent\textit{Chú ý: #4}\par
+}
+
+% ---------- Macros Mục lục ----------
+\newcommand{\tochead}{%
+  \noindent
+  \makebox[0.58\linewidth][l]{ĐỀ THI}%
+  \makebox[1.1cm][c]{HỌC KỲ}%
+  \makebox[\dimexpr0.42\linewidth-1.1cm\relax][r]{Trang}\par\vspace{0.15em}%
+}
+\newcommand{\tocrow}[3]{%
+  \noindent
+  \makebox[0.58\linewidth][s]{#1\hspace{2pt}\dotfill}%
+  \makebox[1.1cm][c]{#2}%
+  \makebox[\dimexpr0.42\linewidth-1.1cm\relax][s]{\dotfill\hspace{2pt}#3}\par
+}
+
+\newcommand{\cau}[2]{\textbf{Câu #1 (#2).}\ }
+\newcommand{\caun}[1]{\textbf{Câu #1.}\ }
+\newcommand{\Q}[2]{\textbf{Question #1 (#2).}\ }
+
+\newcommand{\twoparts}[2]{%
+  \par\noindent\hspace{1.2em}%
+  \begin{minipage}[t]{0.45\linewidth}\raggedright #1\end{minipage}\hfill
+  \begin{minipage}[t]{0.45\linewidth}\raggedright #2\end{minipage}\par}
+
+\newcommand{\het}{\par\begingroup\centering\textemdash\textemdash\textemdash\ HẾT\ \textemdash\textemdash\textemdash\par\endgroup}
+\newcommand{\hetEN}{\par\begingroup\centering\textemdash\textemdash\textemdash\ END\ \textemdash\textemdash\textemdash\par\endgroup}
+
+\newcommand{\noteVN}{Thí sinh không được sử dụng tài liệu và giám thị phải ký xác nhận số đề vào bài làm.}
+\newcommand{\noteVNthi}{Thí sinh không được sử dụng tài liệu và giám thị phải ký xác nhận số đề vào bài thi.}
+\newcommand{\noteVNshort}{Thí sinh không được sử dụng tài liệu.}

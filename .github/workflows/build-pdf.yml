@@ -1,0 +1,43 @@
+name: Build PDF
+
+on:
+  push:
+    branches: [main]
+    paths: ["giai-tich-1/**", "scripts/**", ".github/workflows/build-pdf.yml"]
+  pull_request:
+    paths: ["giai-tich-1/**", "scripts/**", ".github/workflows/build-pdf.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        subject: [giai-tich-1]   # thêm môn mới vào đây
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cài TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-fonts-extra texlive-science \
+            texlive-plain-generic texlive-lang-other
+
+      - name: Ghép đề và biên dịch bằng pdflatex
+        run: python3 scripts/build.py ${{ matrix.subject }}
+
+      - name: Tải PDF lên artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.subject }}
+          path: build/${{ matrix.subject }}.pdf
+
+      - name: Đăng PDF lên release "latest"
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Bản PDF mới nhất" --notes "Tự động tạo từ nhánh main."
+          gh release upload latest build/${{ matrix.subject }}.pdf --clobber
