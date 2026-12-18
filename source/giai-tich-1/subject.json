@@ -2,6 +2,6 @@
   "slug": "giai-tich-1",
   "title": "MỤC LỤC ĐỀ THI CUỐI KỲ GIẢI TÍCH 1",
   "output": "giai-tich-1.pdf",
-  "code_order": ["MI1111", "MI1110Q", "MI1112", "MI1113", "MI1016", "MI1114"],
+  "code_order": ["MI1111", "MI1110Q", "MI1112", "MI1113", "MI1016", "MI1114", "MI1114E"],
   "default_code": "MI1111"
 }
